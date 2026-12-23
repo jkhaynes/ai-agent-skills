@@ -179,4 +179,4 @@ Assess the branch's current unit, integration, and E2E coverage. Identify import
 
 Summarize the number of Required findings, number of Optional findings, overall merge readiness, and the most important risk if any.
 
-If there are Optional findings, note that `review-remediation` can be used to select which optional improvements should become Spec Kit tasks.
+If there are Optional findings, ask which ones the user wants to fix.

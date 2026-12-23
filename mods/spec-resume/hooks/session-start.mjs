@@ -52,7 +52,7 @@ function findFeature(root, branch) {
   return null;
 }
 
-// Same section rules as skills/phase-done/scripts/phase-tasks.mjs: "## " headings that hold tasks.
+// "## " headings that hold tasks.
 function phases(text) {
   const out = [];
   let cur = null;
@@ -129,7 +129,6 @@ function main() {
       if (open.length > MAX_OPEN_TASKS) lines.push(`  … and ${open.length - MAX_OPEN_TASKS} more`);
       if (all[idx + 1]) lines.push(`After that: ${all[idx + 1].title}`);
     }
-    lines.push("To read one phase without loading all of tasks.md, use the phase-done skill's scripts/phase-tasks.mjs (show <phase>).");
   }
 
   const prs = run("gh", ["pr", "list", "--state", "open", "--json", "number,title,headRefName,url", "--limit", "10"], root, 5000);

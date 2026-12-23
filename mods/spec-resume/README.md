@@ -1,6 +1,6 @@
 # spec-resume
 
-A Claude Code mod that tells Claude where work left off in a Spec Kit repo, so a fresh session or a `/clear` doesn't start with "where were we?".
+A Claude Code mod that tells Claude where work left off on a feature planned with Spec Kit (a `tasks.md`), so a fresh session or a `/clear` doesn't start with "where were we?".
 
 On `startup` and `clear`, a SessionStart hook adds a short block of context:
 
@@ -13,7 +13,6 @@ Unchecked tasks:
   - T015 Handle unreadable HEIC uploads with a 422 and a retake hint …
   - T016 …
 After that: Phase 4: User Story 2 – Retake advice
-To read one phase without loading all of tasks.md, use the phase-done skill's scripts/phase-tasks.mjs (show <phase>).
 Open PR for this branch: #12 Capture and centering MVP https://github.com/…
 Current Focus:
   …from docs/state.md
@@ -41,8 +40,6 @@ To allow other owners, set `SPEC_RESUME_OWNERS` (comma-separated, case-insensiti
 | Open PRs | `gh pr list` (5 s timeout; skipped if `gh` is missing or signed out) |
 | Focus, next steps, blockers | the `Current Focus`, `Next Up` and `Blockers / Open Questions` sections of `docs/state.md`, when present |
 
-It pairs with the [`phase-done`](../../skills/phase-done/SKILL.md) skill: `phase-done` closes a phase and updates `state.md`; after `/clear`, this hook hands the next phase back.
-
 ## Install
 
 ```bash
@@ -65,5 +62,3 @@ To load it in every session, add it to `CLAUDE_CODE_PLUGIN_DIRS` in the `env` bl
 claude plugin validate mods/spec-resume
 echo '{"cwd":"<some spec kit repo>","source":"clear"}' | node mods/spec-resume/hooks/session-start.mjs
 ```
-
-The task parsing matches `skills/phase-done/scripts/phase-tasks.mjs`. The two are installed separately, so each keeps its own copy; change both together.
