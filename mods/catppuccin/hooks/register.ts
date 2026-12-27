@@ -1,11 +1,10 @@
 import type { Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
-import { SAKURA_SCENE } from './sakura.js'
 
 // Catppuccin, converted from the ccthemes gallery's terminal themes:
 // Mocha (catppuccin-mocha.json) for dark mode, Latte (catppuccin-latte.json) for light mode,
-// with a Catppuccin pink accent and a sakura backdrop (sakura.js).
+// with a Catppuccin pink accent.
 // Surfaces come from Catppuccin's own base/mantle/surface swatches, since terminal themes set no background.
 const { theme, problems } = makeColors({
   label: 'Catppuccin',
@@ -39,17 +38,9 @@ const { theme, problems } = makeColors({
   },
 })
 
-const SCENE = 'sakura'
-const LOOK: ThemeSetArgs = { colors: theme, backdrop: { scene: SCENE, glass: {} } }
+const LOOK: ThemeSetArgs = { colors: theme }
 
 export const register: Register = on => {
-  on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
-    if (e.props.plugin !== $.plugin.name || e.props.scene !== SCENE) return next(e)
-    if (e.surface !== 'desktop' && e.surface !== 'mobile') return next(e)
-    const { Svg } = $.ui.resolve(e)
-    return Svg({ source: SAKURA_SCENE, alt: 'Cherry blossom branches with petals drifting down' })
-  })
-
   on('session.start', async ($, e, next) => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
 

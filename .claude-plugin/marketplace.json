@@ -6,7 +6,7 @@
     {
       "name": "catppuccin",
       "source": "./mods/catppuccin",
-      "description": "Catppuccin for the desktop Code tab (Mocha dark, Latte light) with a pink accent and a drifting sakura backdrop."
+      "description": "Catppuccin for the desktop Code tab (Mocha dark, Latte light) with a pink accent."
     }
   ]
 }

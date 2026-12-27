@@ -1,8 +1,6 @@
 # catppuccin
 
-A theme for the Claude desktop app's Code tab: Catppuccin Mocha in dark mode and Latte in light mode, with Catppuccin pink as the accent and a sakura backdrop (blossoming branches in the corners, petals drifting down, the middle left clear for the conversation). Petals stop falling when your system is set to reduce motion.
-
-The backdrop draws in the desktop app (and mobile). A terminal session loads the mod but has no backdrop to show.
+A theme for the Claude desktop app's Code tab: Catppuccin Mocha in dark mode and Latte in light mode, with Catppuccin pink as the accent.
 
 ## Install
 
